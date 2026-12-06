@@ -63,5 +63,8 @@ Development headers and libraries for linking against itcl.
 #        $RPM_BUILD_ROOT%{_libdir}/itclConfig.sh
 
 %check
+# tclConfig.sh rewrites the source root to the private headers, so
+# TCL_SRC_DIR/library is /usr/include/tcl-private/library and has no init.tcl.
+sed -i 's|$(TCL_SRC_DIR)/library|%{_datadir}/tcl%{tcl_version}|' Makefile
 make test
 
