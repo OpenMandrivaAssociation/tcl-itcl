@@ -13,6 +13,7 @@ Patch1:         %{name}-libdir.patch
 Patch2:         %{name}-soname.patch
 
 BuildRequires:  tcl-devel
+BuildRequires:  make
 
 Requires:       tcl(abi) = %{tcl_version}
 
